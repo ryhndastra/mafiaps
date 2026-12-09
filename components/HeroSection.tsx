@@ -65,11 +65,15 @@ export function HeroSection() {
         },
         (context) => {
           const { isDesktop, reduceMotion } = context.conditions ?? {};
+          const siteNavbar = document.getElementById("site-navbar");
 
           if (reduceMotion) {
             gsap.set([surroundRef.current, introHeaderRef.current, portalRingRef.current, introHintRef.current], {
               autoAlpha: 0,
             });
+            if (siteNavbar) {
+              gsap.set(siteNavbar, { autoAlpha: 1, y: 0 });
+            }
             gsap.set(portalRef.current, {
               width: "100vw",
               maxWidth: "100vw",
@@ -106,6 +110,9 @@ export function HeroSection() {
             borderRadius: isDesktop ? 24 : 16,
           });
           gsap.set(sceneRef.current, { scale: 1 });
+          if (siteNavbar) {
+            gsap.set(siteNavbar, { autoAlpha: 0, y: -28 });
+          }
           gsap.set(statusRef.current, { autoAlpha: 0, y: -24, scale: 0.94 });
           gsap.set(titleRef.current, { autoAlpha: 0, y: -96, scale: 0.92 });
           gsap.set(copyRef.current, { autoAlpha: 0, y: 20 });
@@ -191,6 +198,16 @@ export function HeroSection() {
                 scale: 1,
                 duration: 0.2,
                 ease: "bounce.out",
+              },
+              0.66
+            )
+            .to(
+              siteNavbar,
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.18,
+                ease: "power2.out",
               },
               0.66
             )
@@ -304,8 +321,8 @@ export function HeroSection() {
             priority
             className="h-auto w-[210px] sm:w-[270px] md:w-[310px] drop-shadow-[0_10px_24px_rgba(7,36,56,0.45)]"
           />
-          <p className="mt-1 text-xs sm:text-sm font-medium tracking-wide text-white/85">
-            Growtopia Private Server · Winter Edition
+          <p className="mt-1 text-xs sm:text-sm font-medium tracking-wide text-white/90 drop-shadow-[0_2px_6px_rgba(7,36,56,0.45)]">
+            Growtopia Private Server
           </p>
         </div>
 
@@ -384,7 +401,7 @@ export function HeroSection() {
 
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href="#play"
+                  href="#tutorial"
                   className="hero-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/40 bg-accent/75 px-6 py-2.5 text-sm font-semibold text-text-on-accent shadow-[0_8px_24px_rgba(8,51,74,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md transition-all hover:border-white/60 hover:bg-accent/90"
                 >
                   <RiPlayFill size={18} aria-hidden="true" />

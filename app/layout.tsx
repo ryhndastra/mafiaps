@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cinzel, Geist_Mono, Hanken_Grotesk } from "next/font/google";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
 
 const cinzel = Cinzel({
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${cinzel.variable} ${hankenGrotesk.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-text-on-accent">
+        <SmoothScroll />
         {children}
       </body>
     </html>
