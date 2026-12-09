@@ -1,26 +1,100 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #e9f6fd;
+  --foreground: #08334a;
+
+  --surface: #ffffff;
+  --surface-elevated: #f3faff;
+  --border-subtle: #bfe0f5;
+  --border-accent: rgba(0, 107, 153, 0.45);
+
+  --accent: #006b99;
+  --accent-hover: #00557a;
+  --accent-bright: #24d2ff;
+  --accent-soft: rgba(36, 210, 255, 0.18);
+
+  --text-primary: #08334a;
+  --text-secondary: #3a6682;
+  --text-muted: #5c859e;
+  --text-on-accent: #ffffff;
+
+  --status-online: #16a34a;
+
+  --snow-crest: #ffffff;
+  --snow-mid: #cbe7f8;
+  --snow-shadow: #7ec0e3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-accent: var(--border-accent);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-soft: var(--accent-soft);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-on-accent: var(--text-on-accent);
+  --color-status-online: var(--status-online);
+  --color-snow-crest: var(--snow-crest);
+  --color-snow-mid: var(--snow-mid);
+  --color-snow-shadow: var(--snow-shadow);
+  --font-display: var(--font-cinzel);
+  --font-sans: var(--font-hanken);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+}
+
+a[href],
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 2px;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 18px), 110vh, 0);
+  }
+}
+
+.snowflake {
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .snowflake {
+    animation: none;
+    opacity: 0;
+  }
 }
