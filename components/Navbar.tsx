@@ -8,17 +8,21 @@ import { RiCloseLine, RiMenuLine } from "@remixicon/react";
 
 gsap.registerPlugin(useGSAP);
 
-const LEFT_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "Tutorial", href: "#tutorial" },
+const HERO_LEFT_LINKS = [
+  { label: "Top Up", href: "#topup" },
+  { label: "Leaderboard", href: "#leaderboard" },
 ];
 
-const RIGHT_LINKS = [
-  { label: "Top Up", href: "#topup" },
+const HERO_RIGHT_LINKS = [
+  { label: "Tutorial", href: "#tutorial" },
   { label: "Community", href: "#community" },
 ];
 
-const ALL_LINKS = [...LEFT_LINKS, ...RIGHT_LINKS];
+const ALL_LINKS = [
+  { label: "Home", href: "#home" },
+  ...HERO_LEFT_LINKS,
+  ...HERO_RIGHT_LINKS,
+];
 
 export function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
@@ -33,7 +37,10 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
+    let rafId = 0;
+
     const updateScrollState = () => {
+      rafId = 0;
       const hero = document.getElementById("home");
       if (hero) {
         const rect = hero.getBoundingClientRect();
@@ -52,12 +59,18 @@ export function Navbar() {
       setActiveHref(current);
     };
 
+    const scheduleUpdate = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(updateScrollState);
+    };
+
     updateScrollState();
-    window.addEventListener("scroll", updateScrollState, { passive: true });
-    window.addEventListener("resize", updateScrollState, { passive: true });
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
     return () => {
-      window.removeEventListener("scroll", updateScrollState);
-      window.removeEventListener("resize", updateScrollState);
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
     };
   }, []);
 
@@ -217,7 +230,7 @@ export function Navbar() {
     <header
       id="site-navbar"
       ref={headerRef}
-      className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none opacity-0 invisible"
     >
       <div
         ref={shellRef}
@@ -291,7 +304,7 @@ export function Navbar() {
             className="absolute inset-0 flex items-center justify-between px-4 sm:px-6"
           >
             <div className="hidden md:flex flex-1 items-center justify-end gap-8 pr-10">
-              {LEFT_LINKS.map((link) => {
+              {HERO_LEFT_LINKS.map((link) => {
                 const isActive = activeHref === link.href;
                 return (
                   <a
@@ -321,7 +334,12 @@ export function Navbar() {
             <a
               href="#home"
               aria-label="Mafia Private Server Home"
-              className="shrink-0 transition-transform duration-300 hover:scale-[1.04] active:scale-[0.98]"
+              aria-current={activeHref === "#home" ? "page" : undefined}
+              className={`shrink-0 transition-transform duration-300 active:scale-[0.98] ${
+                activeHref === "#home"
+                  ? "scale-[1.12] hover:scale-[1.15]"
+                  : "scale-100 hover:scale-[1.05]"
+              }`}
             >
               <Image
                 src="/images/logo-text.png"
@@ -329,12 +347,16 @@ export function Navbar() {
                 width={220}
                 height={87}
                 priority
-                className="h-9 sm:h-10 w-auto drop-shadow-[0_4px_12px_rgba(7,36,56,0.45)]"
+                className={`h-9 sm:h-10 w-auto transition-[filter] duration-300 ${
+                  activeHref === "#home"
+                    ? "drop-shadow-[0_6px_16px_rgba(36,210,255,0.45)]"
+                    : "drop-shadow-[0_4px_12px_rgba(7,36,56,0.45)]"
+                }`}
               />
             </a>
 
             <div className="hidden md:flex flex-1 items-center justify-start gap-8 pl-10">
-              {RIGHT_LINKS.map((link) => {
+              {HERO_RIGHT_LINKS.map((link) => {
                 const isActive = activeHref === link.href;
                 return (
                   <a

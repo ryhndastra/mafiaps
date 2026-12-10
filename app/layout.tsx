@@ -28,9 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cinzel.variable} ${hankenGrotesk.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${cinzel.variable} ${hankenGrotesk.variable} ${geistMono.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-text-on-accent">
+      <body className="min-h-screen flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-text-on-accent">
         <SmoothScroll />
         {children}
       </body>

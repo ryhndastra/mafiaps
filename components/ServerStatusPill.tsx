@@ -27,7 +27,6 @@ export function ServerStatusPill({
       aria-live="polite"
       className="relative inline-flex items-center select-none"
     >
-      {/* Top-left snow cap */}
       <svg
         aria-hidden="true"
         viewBox="0 0 110 26"
@@ -43,7 +42,6 @@ export function ServerStatusPill({
         />
       </svg>
 
-      {/* Top-right snow drift & frost crest */}
       <svg
         aria-hidden="true"
         viewBox="0 0 96 42"
@@ -59,7 +57,6 @@ export function ServerStatusPill({
         />
       </svg>
 
-      {/* Bottom-left snow overhang & icicles */}
       <svg
         aria-hidden="true"
         viewBox="0 0 120 34"
@@ -75,7 +72,6 @@ export function ServerStatusPill({
         />
       </svg>
 
-      {/* Bottom-right small icicle drip */}
       <svg
         aria-hidden="true"
         viewBox="0 0 36 18"
@@ -91,7 +87,6 @@ export function ServerStatusPill({
         />
       </svg>
 
-      {/* Frosted glass pill body */}
       <div className="relative z-10 inline-flex items-center gap-2.5 rounded-full border border-white/85 bg-white/75 px-5 py-2 text-xs sm:text-sm font-semibold text-text-primary shadow-[0_10px_28px_rgba(8,51,74,0.16),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md">
         <span
           aria-hidden="true"

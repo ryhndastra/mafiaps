@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties } from "react";
 import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -19,27 +18,6 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const BANNER_RATIO = 9 / 16;
 
-const SNOWFLAKES = [
-  { left: "4%", size: 2.5, duration: "16s", delay: "-3s", drift: "10px", opacity: 0.32 },
-  { left: "11%", size: 3, duration: "18s", delay: "-11s", drift: "-12px", opacity: 0.36 },
-  { left: "19%", size: 2.5, duration: "15s", delay: "-6s", drift: "14px", opacity: 0.3 },
-  { left: "28%", size: 3, duration: "17s", delay: "-14s", drift: "-10px", opacity: 0.35 },
-  { left: "38%", size: 2.5, duration: "19s", delay: "-2s", drift: "12px", opacity: 0.28 },
-  { left: "49%", size: 3, duration: "16s", delay: "-9s", drift: "-14px", opacity: 0.34 },
-  { left: "60%", size: 2.5, duration: "17s", delay: "-5s", drift: "11px", opacity: 0.32 },
-  { left: "71%", size: 3, duration: "15s", delay: "-12s", drift: "-12px", opacity: 0.35 },
-  { left: "82%", size: 2.5, duration: "18s", delay: "-4s", drift: "10px", opacity: 0.3 },
-  { left: "92%", size: 3, duration: "16s", delay: "-8s", drift: "-10px", opacity: 0.34 },
-  { left: "7%", size: 5, duration: "11s", delay: "-2s", drift: "20px", opacity: 0.65 },
-  { left: "17%", size: 6, duration: "10s", delay: "-7s", drift: "-18px", opacity: 0.7 },
-  { left: "31%", size: 4.5, duration: "12s", delay: "-4s", drift: "22px", opacity: 0.6 },
-  { left: "44%", size: 5.5, duration: "10.5s", delay: "-9s", drift: "-16px", opacity: 0.68 },
-  { left: "56%", size: 5, duration: "11.5s", delay: "-1s", drift: "18px", opacity: 0.62 },
-  { left: "67%", size: 6, duration: "9.5s", delay: "-6s", drift: "-22px", opacity: 0.72 },
-  { left: "79%", size: 4.5, duration: "12s", delay: "-3s", drift: "16px", opacity: 0.6 },
-  { left: "95%", size: 5.5, duration: "11s", delay: "-10s", drift: "-18px", opacity: 0.66 },
-];
-
 export function HeroSection() {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
@@ -48,6 +26,8 @@ export function HeroSection() {
   const portalRef = useRef<HTMLDivElement>(null);
   const portalRingRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
+  const heroBgRef = useRef<HTMLDivElement>(null);
+  const heroContentRef = useRef<HTMLDivElement>(null);
   const introHintRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
@@ -122,9 +102,9 @@ export function HeroSection() {
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top top",
-              end: "+=180%",
+              end: "+=240%",
               pin: true,
-              scrub: 0.5,
+              scrub: 0.65,
               anticipatePin: 1,
               invalidateOnRefresh: true,
             },
@@ -176,7 +156,6 @@ export function HeroSection() {
                 width: getInitialWidth,
                 height: getInitialHeight,
                 borderRadius: isDesktop ? 24 : 16,
-                boxShadow: "0 24px 80px rgba(7, 36, 56, 0.45)",
               },
               {
                 width: () =>
@@ -184,7 +163,6 @@ export function HeroSection() {
                 height: () =>
                   (sectionRef.current?.clientHeight ?? window.innerHeight) + 2,
                 borderRadius: 0,
-                boxShadow: "0 0 0 rgba(8, 51, 74, 0)",
                 duration: 0.57,
                 ease: "power2.inOut",
               },
@@ -199,17 +177,17 @@ export function HeroSection() {
                 duration: 0.2,
                 ease: "bounce.out",
               },
-              0.66
+              0.62
             )
             .to(
               siteNavbar,
               {
                 autoAlpha: 1,
                 y: 0,
-                duration: 0.18,
+                duration: 0.16,
                 ease: "power2.out",
               },
-              0.66
+              0.62
             )
             .to(
               statusRef.current,
@@ -217,32 +195,57 @@ export function HeroSection() {
                 autoAlpha: 1,
                 y: 0,
                 scale: 1,
-                duration: 0.16,
+                duration: 0.14,
                 ease: "power2.out",
               },
-              0.72
+              0.66
             )
             .to(
               copyRef.current,
               {
                 autoAlpha: 1,
                 y: 0,
-                duration: 0.14,
+                duration: 0.12,
                 ease: "power2.out",
               },
-              0.78
+              0.7
             )
             .to(
               ".hero-btn",
               {
                 autoAlpha: 1,
                 y: 0,
-                duration: 0.14,
-                stagger: 0.025,
+                duration: 0.11,
+                stagger: 0.018,
                 ease: "power2.out",
               },
-              0.84
-            );
+              0.74
+            )
+            .to({}, { duration: 0.22 });
+
+          gsap.to(heroBgRef.current, {
+            yPercent: 18,
+            scale: 1.06,
+            ease: "none",
+            scrollTrigger: {
+              trigger: wrapperRef.current,
+              start: "bottom bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+
+          gsap.to(heroContentRef.current, {
+            y: -48,
+            opacity: 0.35,
+            ease: "none",
+            scrollTrigger: {
+              trigger: wrapperRef.current,
+              start: "bottom bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
         }
       );
     },
@@ -328,7 +331,7 @@ export function HeroSection() {
 
         <div
           ref={portalRef}
-          className="relative z-10 overflow-hidden bg-surface shadow-[0_24px_80px_rgba(7,36,56,0.45)] will-change-[width,height,border-radius]"
+          className="relative z-10 h-[min(46vh,440px)] w-[min(82vw,420px)] overflow-hidden rounded-2xl bg-surface shadow-[0_24px_80px_rgba(7,36,56,0.45)] md:h-[min(50vh,517.5px)] md:w-[min(68vw,920px)] md:rounded-3xl will-change-[width,height,border-radius]"
         >
           <div
             ref={portalRingRef}
@@ -341,31 +344,31 @@ export function HeroSection() {
             className="relative flex h-full w-full items-center justify-center will-change-transform"
           >
             <div
+              ref={heroBgRef}
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 md:hidden"
+              className="pointer-events-none absolute inset-0 will-change-transform"
             >
-              <Image
-                src="/images/hero-banner-mobile.jpg"
-                alt=""
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover object-bottom"
-              />
-            </div>
+              <div className="absolute inset-0 md:hidden">
+                <Image
+                  src="/images/hero-banner-mobile.jpg"
+                  alt=""
+                  fill
+                  priority
+                  sizes="100vw"
+                  className="object-cover object-bottom"
+                />
+              </div>
 
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 hidden md:block"
-            >
-              <Image
-                src="/images/hero-banner-desktop.jpg"
-                alt=""
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover object-bottom"
-              />
+              <div className="absolute inset-0 hidden md:block">
+                <Image
+                  src="/images/hero-banner-desktop.jpg"
+                  alt=""
+                  fill
+                  priority
+                  sizes="100vw"
+                  className="object-cover object-bottom"
+                />
+              </div>
             </div>
 
             <div
@@ -373,12 +376,15 @@ export function HeroSection() {
               className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0b4b70]/20 via-transparent to-transparent"
             />
 
-            <div className="relative z-20 flex h-full w-full flex-col items-center justify-center px-6 pb-40 sm:pb-32 md:pb-24 text-center">
-              <div ref={statusRef} className="mb-5">
+            <div
+              ref={heroContentRef}
+              className="relative z-20 flex h-full w-full flex-col items-center justify-center px-6 pb-40 sm:pb-32 md:pb-24 text-center will-change-transform"
+            >
+              <div ref={statusRef} className="mb-5 opacity-0 invisible">
                 <ServerStatusPill online={true} players={null} />
               </div>
 
-              <div ref={titleRef} className="max-w-lg sm:max-w-xl">
+              <div ref={titleRef} className="max-w-lg sm:max-w-xl opacity-0 invisible">
                 <h1 className="sr-only">Mafia Private Server</h1>
                 <Image
                   src="/images/logo-text.png"
@@ -392,7 +398,7 @@ export function HeroSection() {
 
               <p
                 ref={copyRef}
-                className="mt-5 max-w-xl rounded-xl border border-white/75 bg-surface/88 px-5 py-3.5 text-sm sm:text-base leading-relaxed text-text-primary shadow-md backdrop-blur-md"
+                className="mt-5 max-w-xl rounded-xl border border-white/75 bg-surface/88 px-5 py-3.5 text-sm sm:text-base leading-relaxed text-text-primary shadow-md backdrop-blur-md opacity-0 invisible"
               >
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
                 eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
@@ -402,7 +408,7 @@ export function HeroSection() {
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                 <a
                   href="#tutorial"
-                  className="hero-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/40 bg-accent/75 px-6 py-2.5 text-sm font-semibold text-text-on-accent shadow-[0_8px_24px_rgba(8,51,74,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md transition-all hover:border-white/60 hover:bg-accent/90"
+                  className="hero-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/40 bg-accent/75 px-6 py-2.5 text-sm font-semibold text-text-on-accent shadow-[0_8px_24px_rgba(8,51,74,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md transition-colors duration-200 hover:border-white/60 hover:bg-accent/90 opacity-0 invisible"
                 >
                   <RiPlayFill size={18} aria-hidden="true" />
                   <span>Play Now</span>
@@ -410,7 +416,7 @@ export function HeroSection() {
 
                 <a
                   href="#topup"
-                  className="hero-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/60 bg-white/35 px-5 py-2.5 text-sm font-semibold text-text-primary shadow-[0_8px_24px_rgba(8,51,74,0.12),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-md transition-all hover:border-white/85 hover:bg-white/55"
+                  className="hero-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/60 bg-white/35 px-5 py-2.5 text-sm font-semibold text-text-primary shadow-[0_8px_24px_rgba(8,51,74,0.12),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-md transition-colors duration-200 hover:border-white/85 hover:bg-white/55 opacity-0 invisible"
                 >
                   <RiShoppingBag3Line size={18} aria-hidden="true" />
                   <span>Top Up</span>
@@ -418,7 +424,7 @@ export function HeroSection() {
 
                 <a
                   href="#community"
-                  className="hero-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/60 bg-white/35 px-5 py-2.5 text-sm font-semibold text-text-primary shadow-[0_8px_24px_rgba(8,51,74,0.12),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-md transition-all hover:border-white/85 hover:bg-white/55"
+                  className="hero-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/60 bg-white/35 px-5 py-2.5 text-sm font-semibold text-text-primary shadow-[0_8px_24px_rgba(8,51,74,0.12),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-md transition-colors duration-200 hover:border-white/85 hover:bg-white/55 opacity-0 invisible"
                 >
                   <RiDiscordFill size={18} aria-hidden="true" />
                   <span>Join us on Discord</span>
@@ -426,7 +432,7 @@ export function HeroSection() {
 
                 <a
                   href="#community"
-                  className="hero-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/60 bg-white/35 px-5 py-2.5 text-sm font-semibold text-text-primary shadow-[0_8px_24px_rgba(8,51,74,0.12),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-md transition-all hover:border-white/85 hover:bg-white/55"
+                  className="hero-btn inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/60 bg-white/35 px-5 py-2.5 text-sm font-semibold text-text-primary shadow-[0_8px_24px_rgba(8,51,74,0.12),inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-md transition-colors duration-200 hover:border-white/85 hover:bg-white/55 opacity-0 invisible"
                 >
                   <RiTiktokFill size={18} aria-hidden="true" />
                   <span>Follow us on TikTok</span>
@@ -434,29 +440,6 @@ export function HeroSection() {
               </div>
             </div>
           </div>
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
-        >
-          {SNOWFLAKES.map((flake, index) => (
-            <span
-              key={index}
-              className="snowflake absolute top-0 rounded-full bg-white"
-              style={
-                {
-                  left: flake.left,
-                  width: `${flake.size}px`,
-                  height: `${flake.size}px`,
-                  opacity: flake.opacity,
-                  animationDuration: flake.duration,
-                  animationDelay: flake.delay,
-                  "--snow-drift": flake.drift,
-                } as CSSProperties
-              }
-            />
-          ))}
         </div>
 
         <div
